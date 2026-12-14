@@ -4,8 +4,6 @@ import { motion, AnimatePresence, useScroll, useTransform, useSpring, useInView,
 import '../site.css'
 import Wheel from '../Wheel.jsx'
 import BookingModal from './BookingModal.jsx'
-import { HeroWheel, HeroReveal, HeroSwitch } from './HeroAlt.jsx'
-const HERO = new URLSearchParams(location.search).get('hero') || '2'
 import { BIZ, CLASSES, COMPLEXES, SHOWCASE, PRICE, SIZES, REVIEWS, CLASS_TO_SIZE, fmt, priceFor } from '../data.js'
 import { getClass, setClass as storeClass, listBookings, humanDate, removeBooking, encodePick } from '../booking.js'
 import { miniAppLink, APP_URL } from '../config.js'
@@ -204,8 +202,8 @@ function Hero() {
         </motion.div>
       </div>
       <motion.div className="hero-stats" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.6, duration: 0.8 }}>
-        <div><b><Counter to={4.9} decimals={1} /></b><span>рейтинг в 2ГИС</span></div>
-        <div><b><Counter to={201} /></b><span>оценка клиентов</span></div>
+        <div><b>4,9</b><span>рейтинг в 2ГИС</span></div>
+        <div><b>201</b><span>оценка клиентов</span></div>
         <div><b>08–22</b><span>ежедневно</span></div>
         <div><b>до 5</b><span>машин одновременно</span></div>
       </motion.div>
@@ -674,7 +672,7 @@ function Site() {
       <WheelWipe run={!!wipe} onDone={() => setWipe(null)} />
       <Header />
       <main>
-        {HERO === '1' ? <Hero /> : HERO === '3' ? <HeroReveal book={book} tgLink={miniAppLink()} Arrow={Arrow} TgIcon={TgIcon} /> : <HeroWheel book={book} tgLink={miniAppLink()} Arrow={Arrow} TgIcon={TgIcon} />}
+        <Hero />
         <Marquee />
         <Complexes />
         <Services />
@@ -688,7 +686,6 @@ function Site() {
       </main>
       <Footer />
       <MobileBar />
-      <HeroSwitch v={HERO} />
       <AnimatePresence>{modal && <BookingModal key="m" origin={modal} cls={cls} setCls={setCls} onClose={() => setModal(null)} />}</AnimatePresence>
     </Ctx.Provider>
   )

@@ -3,9 +3,9 @@
 //  POST /tg    — вебхук Telegram (/start, /admin <код>)
 // Секреты (wrangler secret put): BOT_TOKEN, ADMIN_CODE, WEBHOOK_SECRET. KV: STORE.
 
-const APP_URL = 'https://manath-iq.github.io/moydetail/app/'
-const SITE_URL = 'https://manath-iq.github.io/moydetail/'
-const ALLOWED = ['https://manath-iq.github.io', 'http://localhost:5180', 'http://127.0.0.1:5180']
+const APP_URL = 'https://markcabinmound.github.io/moydetail/app/'
+const SITE_URL = 'https://markcabinmound.github.io/moydetail/'
+const ALLOWED = ['https://markcabinmound.github.io', 'http://localhost:5180', 'http://127.0.0.1:5180']
 
 const cors = (origin) => ({
   'access-control-allow-origin': ALLOWED.includes(origin) ? origin : ALLOWED[0],

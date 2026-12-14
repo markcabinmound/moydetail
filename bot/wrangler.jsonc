@@ -1,0 +1,6 @@
+{
+  "name": "moydetail-bot",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "kv_namespaces": [{ "binding": "STORE", "id": "e2c97e6891fb4526a1e125053bb790ee" }]
+}

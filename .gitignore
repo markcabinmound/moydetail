@@ -1,0 +1,9 @@
+node_modules
+dist
+_src_photos
+.env
+.dev.vars
+.wrangler
+.DS_Store
+.bot-token
+.admin-code

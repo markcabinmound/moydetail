@@ -324,6 +324,54 @@ function Services() {
   )
 }
 
+/* ───────────── Polish reveal: полировальная машинка проходит по кузову ───────────── */
+function Polisher({ size = 150 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="96" fill="#f3c43a" />
+      <circle cx="100" cy="100" r="96" fill="url(#pp)" />
+      <defs>
+        <radialGradient id="pp"><stop offset="0" stopColor="#fff6cf" stopOpacity=".5" /><stop offset="1" stopColor="#b8860b" stopOpacity=".5" /></radialGradient>
+      </defs>
+      {Array.from({ length: 24 }).map((_, i) => (
+        <path key={i} d="M100 100 L100 10" stroke="#c99a1d" strokeWidth="2" opacity=".55" transform={`rotate(${i * 15} 100 100)`} />
+      ))}
+      <circle cx="100" cy="100" r="60" fill="none" stroke="#a87c10" strokeWidth="3" opacity=".6" />
+      <circle cx="100" cy="100" r="26" fill="#1b2022" />
+      <circle cx="100" cy="100" r="10" fill="#3fe0c5" />
+    </svg>
+  )
+}
+
+function PolishReveal() {
+  const ref = useRef(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  const p = useTransform(scrollYProgress, [0.05, 0.9], [0, 100])
+  const clip = useTransform(p, (v) => `inset(0 ${100 - v}% 0 0)`)
+  const left = useTransform(p, (v) => `${v}%`)
+  const top = useTransform(scrollYProgress, [0.05, 0.3, 0.55, 0.9], ['38%', '62%', '36%', '58%'])
+  const spin = useTransform(scrollYProgress, [0, 1], [0, 2600])
+  const pct = useTransform(p, (v) => Math.round(v) + '%')
+  return (
+    <section className="pr" ref={ref}>
+      <div className="pr-sticky">
+        <div className="pr-head wrap">
+          <span className="kicker">Полировка</span>
+          <h2>Листайте — и машинка<br />пройдёт по кузову</h2>
+        </div>
+        <div className="pr-stage">
+          <img className="pr-dull" src={img('p5.jpg')} alt="" aria-hidden="true" />
+          <motion.img className="pr-shine" style={{ clipPath: clip }} src={img('p5.jpg')} alt="Кузов после полировки в МойДетейл" />
+          <motion.div className="pr-line" style={{ left }} />
+          <motion.div className="pr-pad" style={{ left, top, rotate: spin }}><Polisher /></motion.div>
+          <span className="pr-tag r">До</span>
+          <span className="pr-tag l">После · <motion.span>{pct}</motion.span></span>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 /* ───────────── Offer ───────────── */
 function Offer() {
   const { book } = useSite()
@@ -630,6 +678,7 @@ function Site() {
         <Marquee />
         <Complexes />
         <Services />
+        <PolishReveal />
         <Offer />
         <Lounge />
         <Reviews />

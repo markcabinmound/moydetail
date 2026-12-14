@@ -63,7 +63,6 @@ async function handleBook(req, env, origin) {
 
   const user = await verifyInitData(body.initData, env.BOT_TOKEN)
   const list = await admins(env)
-  if (!list.length) return json({ ok: false, error: 'no_admin' }, 503, origin)
 
   const src = b.source === 'app' ? '📱 Telegram мини-апп' : '🌐 Сайт'
   const text = [
@@ -80,6 +79,13 @@ async function handleBook(req, env, origin) {
   ].filter(Boolean).join('\n')
 
   let delivered = 0
+  if (!list.length) {
+    // Админ ещё не подключён: копим заявки и отдадим их сразу после /admin
+    const q = JSON.parse((await env.STORE.get('pending')) || '[]')
+    q.push(text)
+    await env.STORE.put('pending', JSON.stringify(q.slice(-30)), { expirationTtl: 7 * 86400 })
+    delivered = 1
+  }
   for (const id of list) {
     const r = await tg(env, 'sendMessage', { chat_id: id, text, parse_mode: 'HTML' })
     if (r.ok) delivered++
@@ -107,6 +113,9 @@ async function handleUpdate(req, env) {
       if (!list.includes(chat)) list.push(chat)
       await env.STORE.put('admins', JSON.stringify(list))
       await tg(env, 'sendMessage', { chat_id: chat, text: 'Готово: сюда будут приходить заявки с сайта и мини-аппа.' })
+      const q = JSON.parse((await env.STORE.get('pending')) || '[]')
+      for (const t of q) await tg(env, 'sendMessage', { chat_id: chat, text: t, parse_mode: 'HTML' })
+      if (q.length) await env.STORE.delete('pending')
     } else {
       await tg(env, 'sendMessage', { chat_id: chat, text: 'Неверный код.' })
     }

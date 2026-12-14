@@ -423,3 +423,16 @@ p { line-height: 1.6; }
   .pr-pad svg { width: 96px; height: 96px; }
 }
 .hero-wheel { display: none; }
+
+/* WebGL film scene */
+.film { position: relative; height: 280vh; }
+.film-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #000; }
+.film-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: pan-y; }
+.film-fallback { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nogl .film-fallback { display: block; }
+.film-ui { position: absolute; left: 0; right: 0; top: 0; padding-top: 110px; pointer-events: none; z-index: 2; }
+.film-ui h2 { text-shadow: 0 4px 40px rgba(0,0,0,.6); }
+.film-ui p { max-width: 420px; color: rgba(238,245,243,.75); margin-top: 14px; font-size: 15px; text-shadow: 0 2px 20px rgba(0,0,0,.8); }
+.film-sticky::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 45%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(10,12,13,.85), transparent); }
+.film-hint { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 2; padding: 10px 16px; border-radius: 999px; background: rgba(10,12,13,.7); backdrop-filter: blur(8px); font-size: 13px; font-weight: 600; color: var(--mute); white-space: nowrap; pointer-events: none; }
+@media (max-width: 720px) { .film-ui { padding-top: 86px; } .film-hint { bottom: 96px; } }

@@ -4,6 +4,7 @@ import { motion, AnimatePresence, useScroll, useTransform, useSpring, useInView,
 import '../site.css'
 import Wheel from '../Wheel.jsx'
 import BookingModal from './BookingModal.jsx'
+import FilmScene from './FilmScene.jsx'
 import { BIZ, CLASSES, COMPLEXES, SHOWCASE, PRICE, SIZES, REVIEWS, CLASS_TO_SIZE, fmt, priceFor } from '../data.js'
 import { getClass, setClass as storeClass, listBookings, humanDate, removeBooking, encodePick } from '../booking.js'
 import { miniAppLink, APP_URL } from '../config.js'
@@ -676,6 +677,7 @@ function Site() {
         <Marquee />
         <Complexes />
         <Services />
+        <FilmScene src={img('p5.jpg')} />
         <PolishReveal />
         <Offer />
         <Lounge />

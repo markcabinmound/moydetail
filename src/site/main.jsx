@@ -344,28 +344,38 @@ function Polisher({ size = 150 }) {
 
 function PolishReveal() {
   const ref = useRef(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-  const p = useTransform(scrollYProgress, [0.05, 0.9], [0, 100])
-  const clip = useTransform(p, (v) => `inset(0 ${100 - v}% 0 0)`)
-  const left = useTransform(p, (v) => `${v}%`)
-  const top = useTransform(scrollYProgress, [0.05, 0.3, 0.55, 0.9], ['38%', '62%', '36%', '58%'])
-  const spin = useTransform(scrollYProgress, [0, 1], [0, 2600])
-  const pct = useTransform(p, (v) => Math.round(v) + '%')
+  const vid = useRef(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const y = useTransform(scrollYProgress, [0, 1], [60, -60])
+  const rot = useTransform(scrollYProgress, [0, 1], [-3, 3])
+  useEffect(() => {
+    const v = vid.current
+    if (!v) return
+    const io = new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause() }, { threshold: 0.2 })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [])
   return (
-    <section className="pr" ref={ref}>
-      <div className="pr-sticky">
-        <div className="pr-head wrap">
-          <span className="kicker">Полировка</span>
-          <h2>Листайте — и машинка<br />пройдёт по кузову</h2>
+    <section className="sec real" ref={ref}>
+      <div className="wrap real-grid">
+        <div>
+          <Reveal className="sec-head">
+            <span className="kicker">Как это выглядит у нас</span>
+            <h2>Полировка<br />вживую</h2>
+            <p>Кадры из канала центра: машинка снимает микроцарапины и голограммы, и лак снова становится зеркальным.</p>
+          </Reveal>
+          <Reveal delay={0.1} className="real-pts">
+            <div><b>01</b>Мойка и удаление битума</div>
+            <div><b>02</b>Абразивная полировка</div>
+            <div><b>03</b>Финиш на блеск</div>
+          </Reveal>
+          <Reveal delay={0.2}><a className="link" href={BIZ.tgChannel} target="_blank" rel="noreferrer">Больше видео в Telegram-канале <Arrow /></a></Reveal>
         </div>
-        <div className="pr-stage">
-          <img className="pr-dull" src={img('p5.jpg')} alt="" aria-hidden="true" />
-          <motion.img className="pr-shine" style={{ clipPath: clip }} src={img('p5.jpg')} alt="Кузов после полировки в МойДетейл" />
-          <motion.div className="pr-line" style={{ left }} />
-          <motion.div className="pr-pad" style={{ left, top, rotate: spin }}><Polisher /></motion.div>
-          <span className="pr-tag r">До</span>
-          <span className="pr-tag l">После · <motion.span>{pct}</motion.span></span>
-        </div>
+        <motion.div className="real-v" style={{ y, rotate: rot }}>
+          <video ref={vid} src={import.meta.env.BASE_URL + 'video/polish.mp4'} poster={import.meta.env.BASE_URL + 'video/polish.jpg'}
+            muted loop playsInline preload="metadata" disablePictureInPicture disableRemotePlayback controlsList="nodownload nofullscreen noremoteplayback" aria-label="Видео: полировка кузова в МойДетейл" />
+          <span className="real-badge"><i />Реальное видео</span>
+        </motion.div>
       </div>
     </section>
   )

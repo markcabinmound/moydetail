@@ -436,3 +436,15 @@ p { line-height: 1.6; }
 .film-sticky::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 45%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(10,12,13,.85), transparent); }
 .film-hint { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 2; padding: 10px 16px; border-radius: 999px; background: rgba(10,12,13,.7); backdrop-filter: blur(8px); font-size: 13px; font-weight: 600; color: var(--mute); white-space: nowrap; pointer-events: none; }
 @media (max-width: 720px) { .film-ui { padding-top: 86px; } .film-hint { bottom: 96px; } }
+
+/* real polishing video */
+.real-grid { display: grid; grid-template-columns: 1fr minmax(0, 440px); gap: clamp(30px, 6vw, 90px); align-items: center; }
+.real-pts { display: grid; gap: 10px; }
+.real-pts div { display: flex; gap: 14px; align-items: center; font-weight: 600; padding: 14px 18px; border-radius: 16px; background: var(--bg2); box-shadow: inset 0 0 0 1px var(--line); }
+.real-pts b { font-family: var(--disp); color: var(--acc); font-size: 14px; }
+.real-v { position: relative; border-radius: 30px; overflow: hidden; aspect-ratio: 600 / 766; box-shadow: 0 0 0 1px rgba(63,224,197,.3), 0 60px 120px -40px rgba(63,224,197,.35), 0 40px 80px -30px #000; background: #000; }
+.real-v video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.real-v video::-webkit-media-controls { display: none !important; }
+.real-badge { position: absolute; left: 14px; top: 14px; display: flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 999px; background: rgba(10,12,13,.75); backdrop-filter: blur(8px); font-size: 12px; font-weight: 700; }
+.real-badge i { width: 8px; height: 8px; border-radius: 50%; background: #ff4d4d; box-shadow: 0 0 0 4px rgba(255,77,77,.2); animation: pulse 2s infinite; }
+@media (max-width: 960px) { .real-grid { grid-template-columns: 1fr; } .real-v { max-width: 420px; justify-self: center; width: 100%; } }

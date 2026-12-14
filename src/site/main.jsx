@@ -198,6 +198,7 @@ function Hero() {
       <div className="hero-vis">
         <motion.div className="hero-frame" initial={{ clipPath: 'inset(100% 0 0 0 round 28px)' }} animate={{ clipPath: 'inset(0% 0 0 0 round 28px)' }} transition={{ delay: 1.6, duration: 1.2, ease }}>
           <motion.img style={{ scale, y }} src={img('p5.jpg')} alt="Чёрный BMW X7 в боксе МойДетейл под шестигранной подсветкой" fetchPriority="high" />
+          <FilmScene src={img('p5.jpg')} hero />
         </motion.div>
         <motion.div className="hero-card" initial={{ opacity: 0, x: 40, rotate: 6 }} animate={{ opacity: 1, x: 0, rotate: -4 }} transition={{ delay: 2.3, duration: 0.9, ease }}>
           <img src={img('p3.jpg')} alt="Оклейка капота цветной плёнкой в МойДетейл" />

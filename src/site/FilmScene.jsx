@@ -38,12 +38,12 @@ void main(){
   gl_FragColor = vec4(col, 1.);
 }`
 
-export default function FilmScene({ src }) {
+export default function FilmScene({ src, hero = false, delay = 2.4 }) {
   const sec = useRef(null)
   const cv = useRef(null)
   const st = useRef({ prog: 0, mx: 0.7, my: 0.35, tx: 0.7, ty: 0.35, touched: false })
   const { scrollYProgress } = useScroll({ target: sec, offset: ['start start', 'end end'] })
-  useMotionValueEvent(scrollYProgress, 'change', (p) => { st.current.prog = Math.min(1, Math.max(0, (p - 0.05) / 0.8)) })
+  useMotionValueEvent(scrollYProgress, 'change', (p) => { if (hero) return; st.current.prog = Math.min(1, Math.max(0, (p - 0.05) / 0.8)) })
 
   useEffect(() => {
     const c = cv.current
@@ -82,6 +82,7 @@ export default function FilmScene({ src }) {
       raf = requestAnimationFrame(loop)
       if (!visible || !ready) return
       const s = st.current, t = (performance.now() - t0) / 1000
+      if (hero) s.prog = Math.min(1, Math.max(0, (t - delay) / 2.4))
       if (!s.touched) { s.tx = 0.5 + 0.32 * Math.sin(t * 0.6); s.ty = 0.4 + 0.12 * Math.cos(t * 0.9) }
       s.mx += (s.tx - s.mx) * 0.08; s.my += (s.ty - s.my) * 0.08
       gl.uniform2f(U('res'), c.width, c.height); gl.uniform2f(U('ires'), iw, ih)
@@ -97,6 +98,12 @@ export default function FilmScene({ src }) {
     return () => { cancelAnimationFrame(raf); io.disconnect(); removeEventListener('resize', size); c.removeEventListener('mousemove', mm); c.removeEventListener('touchmove', tm); c.removeEventListener('mouseleave', leave) }
   }, [src])
 
+  if (hero) return (
+    <div className="hero-film" ref={sec}>
+      <canvas ref={cv} className="film-cv" />
+      <div className="hero-film-hint">Проведите по машине — блик по лаку</div>
+    </div>
+  )
   return (
     <section className="film" ref={sec}>
       <div className="film-sticky">

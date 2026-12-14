@@ -1,10 +1,11 @@
 import { createRoot } from 'react-dom/client'
 import { StrictMode, useEffect, useRef, useState, createContext, useContext, useCallback } from 'react'
 import { motion, AnimatePresence, useScroll, useTransform, useSpring, useInView, animate } from 'motion/react'
-import Lenis from 'lenis'
 import '../site.css'
 import Wheel from '../Wheel.jsx'
 import BookingModal from './BookingModal.jsx'
+import { HeroWheel, HeroReveal, HeroSwitch } from './HeroAlt.jsx'
+const HERO = new URLSearchParams(location.search).get('hero') || '2'
 import { BIZ, CLASSES, COMPLEXES, SHOWCASE, PRICE, SIZES, REVIEWS, CLASS_TO_SIZE, fmt, priceFor } from '../data.js'
 import { getClass, setClass as storeClass, listBookings, humanDate, removeBooking, encodePick } from '../booking.js'
 import { miniAppLink, APP_URL } from '../config.js'
@@ -18,12 +19,7 @@ const ease = [0.22, 1, 0.36, 1]
 let lenis
 function useLenis() {
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    lenis = new Lenis({ duration: 1.15, smoothWheel: true })
-    let raf
-    const loop = (t) => { lenis.raf(t); raf = requestAnimationFrame(loop) }
-    raf = requestAnimationFrame(loop)
-    return () => { cancelAnimationFrame(raf); lenis.destroy(); lenis = null }
+    // Нативный скролл: на Mac-тачпаде он плавнее любого JS-сглаживания
   }, [])
 }
 
@@ -86,7 +82,8 @@ function Counter({ to, decimals = 0, suffix = '' }) {
       duration: 1.6, ease,
       onUpdate: (v) => { if (ref.current) ref.current.textContent = v.toFixed(decimals).replace('.', ',') + suffix },
     })
-    return () => c.stop()
+    const t = setTimeout(() => { if (ref.current) ref.current.textContent = to.toFixed(decimals).replace('.', ',') + suffix }, 1800)
+    return () => { c.stop(); clearTimeout(t); if (ref.current) ref.current.textContent = to.toFixed(decimals).replace('.', ',') + suffix }
   }, [inView, to, decimals, suffix])
   return <span ref={ref}>0{suffix}</span>
 }
@@ -307,44 +304,21 @@ function ServiceCard({ s, i }) {
 }
 
 function Services() {
-  const ref = useRef(null)
-  const track = useRef(null)
-  const [dist, setDist] = useState(0)
-  const [wide, setWide] = useState(() => matchMedia('(min-width: 960px)').matches)
-  useEffect(() => {
-    const mq = matchMedia('(min-width: 960px)')
-    const upd = () => { setWide(mq.matches); if (track.current) setDist(track.current.scrollWidth - innerWidth + 64) }
-    upd(); addEventListener('resize', upd); mq.addEventListener('change', upd)
-    return () => { removeEventListener('resize', upd); mq.removeEventListener('change', upd) }
-  }, [])
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-  const x = useSpring(useTransform(scrollYProgress, [0, 1], [0, -dist]), { stiffness: 120, damping: 30 })
-  const rot = useTransform(scrollYProgress, [0, 1], [0, 720])
-  const head = (
-    <div className="svc-head">
-      <span className="kicker">02 · Детейлинг</span>
-      <h2>Больше, чем мойка</h2>
-      <p>Полировка, плёнка, химчистка и шумоизоляция — в одном месте.</p>
-      {wide && <motion.div className="svc-wheel" style={{ rotate: rot }}><Wheel size={90} /></motion.div>}
-    </div>
-  )
-  if (!wide) {
-    return (
-      <section className="sec" id="services">
-        <div className="wrap">{head}</div>
-        <div className="svc-scroller">
-          {SHOWCASE.map((s, i) => <ServiceCard key={s.id} s={s} i={i} />)}
-        </div>
-      </section>
-    )
-  }
   return (
-    <section className="svc-pin" id="services" ref={ref} style={{ height: `calc(100vh + ${dist}px)` }}>
-      <div className="svc-sticky">
-        <motion.div className="svc-track" ref={track} style={{ x }}>
-          {head}
-          {SHOWCASE.map((s, i) => <ServiceCard key={s.id} s={s} i={i} />)}
-        </motion.div>
+    <section className="sec" id="services">
+      <div className="wrap">
+        <Reveal className="sec-head">
+          <span className="kicker">02 · Детейлинг</span>
+          <h2>Больше, чем мойка</h2>
+          <p>Полировка, плёнка, химчистка и шумоизоляция — в одном месте.</p>
+        </Reveal>
+        <div className="svc-grid">
+          {SHOWCASE.map((s, i) => (
+            <Reveal key={s.id} delay={(i % 4) * 0.07} className={'svc-cell' + (s.img ? ' big' : '')}>
+              <ServiceCard s={s} i={i} />
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -652,7 +626,7 @@ function Site() {
       <WheelWipe run={!!wipe} onDone={() => setWipe(null)} />
       <Header />
       <main>
-        <Hero />
+        {HERO === '1' ? <Hero /> : HERO === '3' ? <HeroReveal book={book} tgLink={miniAppLink()} Arrow={Arrow} TgIcon={TgIcon} /> : <HeroWheel book={book} tgLink={miniAppLink()} Arrow={Arrow} TgIcon={TgIcon} />}
         <Marquee />
         <Complexes />
         <Services />
@@ -665,6 +639,7 @@ function Site() {
       </main>
       <Footer />
       <MobileBar />
+      <HeroSwitch v={HERO} />
       <AnimatePresence>{modal && <BookingModal key="m" origin={modal} cls={cls} setCls={setCls} onClose={() => setModal(null)} />}</AnimatePresence>
     </Ctx.Provider>
   )

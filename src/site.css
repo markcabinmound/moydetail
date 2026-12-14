@@ -422,3 +422,4 @@ p { line-height: 1.6; }
   .pr-pad { width: 96px; height: 96px; margin: -48px 0 0 -48px; }
   .pr-pad svg { width: 96px; height: 96px; }
 }
+.hero-wheel { display: none; }

@@ -36,6 +36,7 @@ function App() {
   useEffect(() => {
     if (!tg) return
     tg.ready(); tg.expand()
+    try { tg.disableVerticalSwipes?.() } catch {}
     try { tg.setHeaderColor('#0a0c0d'); tg.setBackgroundColor('#0a0c0d'); tg.setBottomBarColor?.('#0a0c0d') } catch {}
   }, [])
   useEffect(() => { setClass(cls) }, [cls])
@@ -71,28 +72,28 @@ function App() {
           <motion.main key="c" initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.35, ease }}>
             <div className="hero">
               <div>
-                <h1>Запись<br />на мойку и детейлинг</h1>
+                <h1>Запись на мойку<br />и детейлинг</h1>
                 <p>★ {String(BIZ.rating).replace('.', ',')} в 2ГИС · {BIZ.ratings} оценка</p>
               </div>
-              <motion.div className="hero-w" animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 14, ease: 'linear' }}><Wheel size={92} /></motion.div>
+              <motion.div className="hero-w" animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 14, ease: 'linear' }}><Wheel size={72} /></motion.div>
             </div>
             <div className="label">Ваш автомобиль</div>
-            <div className="scroll-row">
+            <div className="grid3">
               {CLASSES.map((c) => (
                 <button key={c.id} className={'pill' + (cls === c.id ? ' on' : '')} onClick={() => { haptic(); setCls(c.id) }}>{c.label}</button>
               ))}
             </div>
-            <div className="tabs scroll-row">
+            <div className="tabs">
               {groups.map((g) => (
                 <button key={g.id} className={tab === g.id ? 'on' : ''} onClick={() => setTab(g.id)}>
-                  {g.title}{tab === g.id && <motion.span layoutId="tabline" className="tabline" />}
+                  {g.title}
                 </button>
               ))}
             </div>
             <div className="list">
               {groups.find((g) => g.id === tab)?.items.map((i, k) => (
-                <motion.button key={i.id + cls} className={'card' + (cart.includes(i.id) ? ' on' : '')} onClick={() => toggle(i.id)}
-                  initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: k * 0.03 }}>
+                <motion.button key={i.id} className={'card' + (cart.includes(i.id) ? ' on' : '')} onClick={() => toggle(i.id)}
+                  initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
                   <div className="card-t">
                     <b>{i.title}</b>
                     {i.desc && <small>{i.desc}</small>}
@@ -175,7 +176,7 @@ function Book({ items, total, cls, onDone }) {
       <h2 className="h2">Когда вас ждать?</h2>
       <div className="chosen">{items.map((i) => <span key={i.id}>{i.short || i.title}</span>)}</div>
       <div className="label">День</div>
-      <div className="scroll-row days">
+      <div className="days dgrid">
         {days.map((d) => (
           <button key={d.iso} className={date === d.iso ? 'on' : ''} onClick={() => { haptic(); setDate(d.iso); setTime(null) }}>
             <small>{d.wd}</small><b>{d.day}</b><small>{d.mon}</small>

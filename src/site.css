@@ -267,7 +267,7 @@ p { line-height: 1.6; }
 
 /* footer */
 .ftr { padding: 60px 0 40px; border-top: 1px solid var(--line); overflow: hidden; }
-.ftr-big { font-family: var(--disp); font-weight: 800; font-size: clamp(54px, 13vw, 210px); letter-spacing: -0.05em; line-height: 0.9; cursor: pointer; }
+.ftr-big { font-family: var(--disp); font-weight: 800; font-size: clamp(28px, 11.5vw, 210px); letter-spacing: -0.05em; line-height: 0.9; cursor: pointer; }
 .ftr-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 30px; margin-top: 30px; color: var(--mute); font-size: 13px; }
 
 /* mobile bar */
@@ -388,7 +388,7 @@ p { line-height: 1.6; }
 }
 
 /* services grid (без перехвата скролла) */
-.svc-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 300px; gap: 16px; }
+.svc-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(320px, auto); gap: 16px; }
 .svc-cell { min-width: 0; }
 .svc-cell.big { grid-row: span 2; grid-column: span 2; }
 .svc-cell .svc { width: 100% !important; height: 100%; }
@@ -448,3 +448,24 @@ p { line-height: 1.6; }
 .real-badge { position: absolute; left: 14px; top: 14px; display: flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 999px; background: rgba(10,12,13,.75); backdrop-filter: blur(8px); font-size: 12px; font-weight: 700; }
 .real-badge i { width: 8px; height: 8px; border-radius: 50%; background: #ff4d4d; box-shadow: 0 0 0 4px rgba(255,77,77,.2); animation: pulse 2s infinite; }
 @media (max-width: 960px) { .real-grid { grid-template-columns: 1fr; } .real-v { max-width: 420px; justify-self: center; width: 100%; } }
+
+/* mobile fixes: every service has a photo, equal cards, no clipping */
+html, body { overflow-x: clip; max-width: 100%; }
+.svc-cell .svc { height: 100%; min-height: 320px; }
+.svc-cell .svc.has-img::after { background: linear-gradient(180deg, rgba(10, 12, 13, 0.15) 0%, rgba(10, 12, 13, 0.55) 45%, rgba(10, 12, 13, 0.95) 100%); }
+.svc-p { white-space: nowrap; font-size: 18px; }
+.svc-f .icon-btn { flex: none; }
+@media (max-width: 720px) {
+  .svc-cell .svc, .svc-cell.big .svc { min-height: 0; height: auto; aspect-ratio: 4 / 5; padding: 20px; }
+  .svc-b h3 { font-size: 22px; }
+  .svc-b p { font-size: 14px; margin: 8px 0 16px; }
+  .svc-p { font-size: 17px; }
+}
+@supports (height: 100svh) {
+  .film-sticky, .pr-sticky { height: 100svh; }
+  .offer { min-height: 90svh; }
+}
+@media (max-width: 720px) {
+  .film { height: 210svh; }
+  .hero-vis { height: 58svh; }
+}

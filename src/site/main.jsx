@@ -64,9 +64,11 @@ function Intro({ done }) {
 /* ───────────── Helpers ───────────── */
 function Reveal({ children, delay = 0, y = 40, className = '', as = 'div' }) {
   const M = motion[as]
+  const small = typeof window !== 'undefined' && window.matchMedia('(max-width: 720px)').matches
   return (
-    <M className={className} initial={{ opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-12% 0px' }} transition={{ duration: 0.9, delay, ease }}>
+    <M className={className} initial={{ opacity: small ? 0.001 : 0, y: small ? Math.min(y, 18) : y }} whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: small ? '0px 0px 15% 0px' : '-12% 0px' }}
+      transition={{ duration: small ? 0.45 : 0.9, delay: small ? 0 : delay, ease }}>
       {children}
     </M>
   )
@@ -288,7 +290,7 @@ function ServiceCard({ s, i }) {
   }
   return (
     <article className={'svc' + (s.img ? ' has-img' : '')} onMouseMove={onMove}>
-      {s.img && <img src={img(s.img)} alt={s.title} loading="lazy" />}
+      {s.img && <img src={img(s.img)} alt={s.title} decoding="async" style={s.pos ? { objectPosition: s.pos } : undefined} />}
       <div className="svc-n">{String(i + 1).padStart(2, '0')}</div>
       <div className="svc-b">
         <h3>{s.title}</h3>
@@ -313,7 +315,7 @@ function Services() {
         </Reveal>
         <div className="svc-grid">
           {SHOWCASE.map((s, i) => (
-            <Reveal key={s.id} delay={(i % 4) * 0.07} className={'svc-cell' + (s.img ? ' big' : '')}>
+            <Reveal key={s.id} delay={(i % 4) * 0.07} className={'svc-cell' + (i < 2 ? ' big' : '')}>
               <ServiceCard s={s} i={i} />
             </Reveal>
           ))}

@@ -618,6 +618,7 @@ function Contacts() {
           <iframe title="Карта: МойДетейл, Южная 5в" loading="lazy"
             src={`https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${BIZ.lat}%2C${BIZ.lon}`} />
           <div className="map-pin"><Wheel size={26} /> МойДетейл · Южная, 5в</div>
+          <a className="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© участники OpenStreetMap</a>
         </Reveal>
       </div>
     </section>
